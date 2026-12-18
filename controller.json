@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "config_revision": 1,
+  "published_at_utc": "2026-12-18T00:00:00Z",
+  "application": {
+    "application_id": "com.aistudio.avandplus.kxmpzq",
+    "release_channel": "stable"
+  },
+  "release": {
+    "latest_version_code": 1,
+    "latest_version_name": "1.0.0",
+    "minimum_supported_version_code": 1,
+    "retired_version_codes": [],
+    "blocked_version_codes": [],
+    "force_update": false,
+    "store_url": "",
+    "message_fa": "نسخه جدیدی از آوند پلاس در دسترس است. برای ادامه، نسخه سازگار را دریافت کنید.",
+    "message_en": "A compatible AVAND+ update is available. Please install the supported version.",
+    "release_notes_fa": "",
+    "release_notes_en": ""
+  },
+  "maintenance": {
+    "enabled": false,
+    "scope": "online_services_only",
+    "message_fa": "برخی خدمات آنلاین موقتاً در دسترس نیستند. اطلاعات محلی شما محفوظ است.",
+    "message_en": "Some online services are temporarily unavailable. Your local data remains safe."
+  },
+  "modules": {
+    "maps": {
+      "enabled": true,
+      "message_fa": "",
+      "message_en": ""
+    },
+    "agriculture": {
+      "enabled": true,
+      "message_fa": "",
+      "message_en": ""
+    },
+    "satellite_explorer": {
+      "enabled": true,
+      "message_fa": "",
+      "message_en": ""
+    },
+    "analysis": {
+      "enabled": true,
+      "message_fa": "",
+      "message_en": ""
+    },
+    "projects": {
+      "enabled": true,
+      "message_fa": "",
+      "message_en": ""
+    },
+    "field_notebook": {
+      "enabled": true,
+      "message_fa": "",
+      "message_en": ""
+    },
+    "reports": {
+      "enabled": true,
+      "message_fa": "",
+      "message_en": ""
+    }
+  },
+  "online_services": {
+    "place_search": {
+      "status": "limited",
+      "message_fa": "جست‌وجو با محدودیت نرخ درخواست و پوشش داده انجام می‌شود.",
+      "message_en": "Search is subject to request-rate and data-coverage limits."
+    },
+    "route_calculation": {
+      "status": "limited",
+      "message_fa": "دسترس‌پذیری و کیفیت مسیرها به پوشش داده و سرویس آنلاین بستگی دارد.",
+      "message_en": "Route availability and quality depend on data coverage and online service availability."
+    },
+    "live_traffic": {
+      "status": "unavailable",
+      "message_fa": "اطلاعات ترافیک زنده در این نسخه ارائه نمی‌شود.",
+      "message_en": "Live traffic is not provided in this release."
+    },
+    "shared_community_reports": {
+      "status": "unavailable",
+      "message_fa": "گزارش‌ها در این نسخه فقط روی دستگاه شما ذخیره می‌شوند.",
+      "message_en": "Reports are stored on this device only in this release."
+    },
+    "offline_map_download": {
+      "status": "unavailable",
+      "message_fa": "دانلود نقشه آفلاین فقط پس از تأیید مجوز منبع داده فعال می‌شود.",
+      "message_en": "Offline map downloads are unavailable until source licensing is verified."
+    },
+    "climate_data": {
+      "status": "enabled",
+      "message_fa": "",
+      "message_en": ""
+    },
+    "satellite_catalog": {
+      "status": "enabled",
+      "message_fa": "",
+      "message_en": ""
+    }
+  },
+  "notices": [],
+  "links": {
+    "company_website": "https://pdgf.ir",
+    "support_email": "mehrdadjavadi@pdgf.ir",
+    "privacy_policy_url": "",
+    "help_url": "",
+    "store_listing_url": ""
+  }
+}

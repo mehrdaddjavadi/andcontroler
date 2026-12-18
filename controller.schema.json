@@ -1,0 +1,287 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/mehrdaddjavadi/andcontroler/main/controller.schema.json",
+  "title": "AVAND+ Static Controller Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "config_revision",
+    "published_at_utc",
+    "application",
+    "release",
+    "maintenance",
+    "modules",
+    "online_services",
+    "notices",
+    "links"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "config_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "published_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "application": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "application_id",
+        "release_channel"
+      ],
+      "properties": {
+        "application_id": {
+          "type": "string",
+          "minLength": 3
+        },
+        "release_channel": {
+          "type": "string",
+          "enum": [
+            "stable",
+            "beta",
+            "internal"
+          ]
+        }
+      }
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "latest_version_code",
+        "latest_version_name",
+        "minimum_supported_version_code",
+        "retired_version_codes",
+        "blocked_version_codes",
+        "force_update",
+        "store_url",
+        "message_fa",
+        "message_en",
+        "release_notes_fa",
+        "release_notes_en"
+      ],
+      "properties": {
+        "latest_version_code": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "latest_version_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minimum_supported_version_code": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "retired_version_codes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "blocked_version_codes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "force_update": {
+          "type": "boolean"
+        },
+        "store_url": {
+          "type": "string"
+        },
+        "message_fa": {
+          "type": "string"
+        },
+        "message_en": {
+          "type": "string"
+        },
+        "release_notes_fa": {
+          "type": "string"
+        },
+        "release_notes_en": {
+          "type": "string"
+        }
+      }
+    },
+    "maintenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "scope",
+        "message_fa",
+        "message_en"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "online_services_only",
+            "selected_modules"
+          ]
+        },
+        "message_fa": {
+          "type": "string"
+        },
+        "message_en": {
+          "type": "string"
+        }
+      }
+    },
+    "modules": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/moduleControl"
+      }
+    },
+    "online_services": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/serviceControl"
+      }
+    },
+    "notices": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/notice"
+      }
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "company_website",
+        "support_email",
+        "privacy_policy_url",
+        "help_url",
+        "store_listing_url"
+      ],
+      "properties": {
+        "company_website": {
+          "type": "string"
+        },
+        "support_email": {
+          "type": "string"
+        },
+        "privacy_policy_url": {
+          "type": "string"
+        },
+        "help_url": {
+          "type": "string"
+        },
+        "store_listing_url": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "moduleControl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "message_fa",
+        "message_en"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "message_fa": {
+          "type": "string"
+        },
+        "message_en": {
+          "type": "string"
+        }
+      }
+    },
+    "serviceControl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "message_fa",
+        "message_en"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "enabled",
+            "limited",
+            "unavailable"
+          ]
+        },
+        "message_fa": {
+          "type": "string"
+        },
+        "message_en": {
+          "type": "string"
+        }
+      }
+    },
+    "notice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "severity",
+        "title_fa",
+        "body_fa",
+        "title_en",
+        "body_en"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "info",
+            "warning",
+            "critical"
+          ]
+        },
+        "title_fa": {
+          "type": "string"
+        },
+        "body_fa": {
+          "type": "string"
+        },
+        "title_en": {
+          "type": "string"
+        },
+        "body_en": {
+          "type": "string"
+        },
+        "starts_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ends_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}
